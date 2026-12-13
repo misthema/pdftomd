@@ -1,0 +1,5 @@
+{
+  "defaultMode": "normal",
+  "maxDispatchesPerGoal": 8,
+  "workerAgent": "hands"
+}

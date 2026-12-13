@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdftomd"
+version = "1.0.0"
+description = "Convert PDF, EPUB and MOBI documents to Markdown, with a local language model describing the images."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "pshai" }]
+keywords = ["pdf", "markdown", "conversion", "llm", "epub", "mobi", "vlm", "ocr"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "PyMuPDF>=1.24",
+    "requests>=2.31",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+epub = ["EbookLib>=0.18", "html2text>=2024.2.26"]
+dev = ["pytest>=8.0", "build>=1.0"]
+
+[project.scripts]
+pdftomd = "pdftomd.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/USER/pdftomd"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdftomd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
