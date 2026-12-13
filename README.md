@@ -29,7 +29,7 @@ It also handles the awkward documents:
 ## Install
 
 ```bash
-git clone https://github.com/misthema/pdftomd.git pdftomd
+git clone https://github.com/misthema/pdftomd.git
 cd pdftomd
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
